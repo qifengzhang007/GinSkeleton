@@ -24,15 +24,42 @@ Token:
   IsCacheToRedis: 0                #用户token是否缓存到redis, 如果已经正确配置了redis,建议设置为1, 开启redis缓存token，（1=用户token缓存到redis; 0=token只存在于mysql）
 
 Redis:
-  Host: "127.0.0.1"
-  Port: 6379
-  Auth: ""
-  MaxIdle: 10
-  MaxActive: 1000
-  IdleTimeout: 60
-  IndexDb: 1      # 注意 redis 默认连接的是 1 号数据库，不是 0号数据库
-  ConnFailRetryTimes: 3    #从连接池获取连接失败，最大重试次数
-  ReConnectInterval: 1     # 从连接池获取连接失败，每次重试之间间隔的秒数
+  # redis 工作模式，可选值：direct(直连单库模式)、sentinel(哨兵模式)、cluster(集群模式)
+  Mode: "direct"
+
+  # 公共参数（三种模式共用）
+  Auth: ""                  # redis 节点密码，无密码留空
+  IndexDb: 1                # 默认连接的 redis 是1号数据库，不是0号数据库（注意：cluster 集群模式不支持多数据库，该参数在集群模式下无效，固定使用0号库）
+  PoolSize: 100             # 连接池最大连接数（每个节点）
+  MinIdleConns: 10          # 连接池最小空闲连接数
+  ConnMaxIdleTime: 60       # 空闲连接最大存活秒数，超时将被关闭
+  DialTimeout: 5            # 建立连接超时时间，单位：秒
+  ReadTimeout: 3            # 读超时时间，单位：秒
+  WriteTimeout: 3           # 写超时时间，单位：秒
+  ConnFailRetryTimes: 3     # 获取连接(执行ping检测)失败，最大重试次数
+  ReConnectInterval: 1      # 获取连接失败，每次重试之间间隔的秒数
+
+  # 直连单库模式（Mode: direct 时生效）
+  Direct:
+    Host: "127.0.0.1"
+    Port: 6379
+
+  # 哨兵模式（Mode: sentinel 时生效）
+  Sentinel:
+    MasterName: "mymaster"    # 哨兵监控的主节点名称
+    SentinelAuth: "Secret2017~"  # 哨兵节点自身的访问密码，无密码留空
+    Addrs:                    # 哨兵节点地址列表
+      - "128.6.140.233:26379"
+      - "128.6.140.233:26380"
+      - "128.6.140.233:26381"
+
+  # 集群模式（Mode: cluster 时生效），注意：cluster 集群模式只支持0号数据库，IndexDb会被程序强制设置为0
+  Cluster:
+    Addrs:                    # 集群节点地址列表
+      - "127.0.0.1:7001"
+      - "127.0.0.1:7002"
+      - "127.0.0.1:7003"
+
 
 Logs:
   GinLogName: "/storage/logs/gin.log"                  #设置 gin 框架的接口访问日志

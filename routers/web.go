@@ -74,11 +74,11 @@ func InitWebRouter() *gin.Engine {
 		backend.GET("ws", validatorFactory.Create(consts.ValidatorPrefix+"WebsocketConnect"))
 
 		//  【不需要token】中间件验证的路由  用户注册、登录
-		noAuth := backend.Group("users/")
+		noAuth := backend.Group("users")
 		{
 			// 关于路由的第二个参数用法说明
 			// 1.编写一个表单参数验证器结构体，参见代码：   app/http/validator/web/users/register.go
-			// 2.将以上表单参数验证器注册，遵守 键 =》值 格式注册即可 ，app/http/validator/common/register_validator/web_register_validator.go  20行就是注册时候的键 consts.ValidatorPrefix+"UsersRegister"
+			// 2.将以上表单参数验证器注册，遵守 键 =》值 格式注册即可 ，app/http/validator/common/register_validator/web_register_validator.go 20行就是注册时候的键 consts.ValidatorPrefix+"UsersRegister"
 			// 3.按照注册时的键，直接从容器调用即可 ：validatorFactory.Create(consts.ValidatorPrefix+"UsersRegister")
 			noAuth.POST("register", validatorFactory.Create(consts.ValidatorPrefix+"UsersRegister"))
 			// 不需要验证码即可登陆
@@ -90,7 +90,7 @@ func InitWebRouter() *gin.Engine {
 		}
 
 		// 刷新token
-		refreshToken := backend.Group("users/")
+		refreshToken := backend.Group("users")
 		{
 			// 刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token
 			refreshToken.Use(authorization.RefreshTokenConditionCheck()).POST("refreshtoken", validatorFactory.Create(consts.ValidatorPrefix+"RefreshToken"))
@@ -100,19 +100,19 @@ func InitWebRouter() *gin.Engine {
 		backend.Use(authorization.CheckTokenAuth())
 		{
 			// 用户组路由
-			users := backend.Group("users/")
+			users := backend.Group("users")
 			{
-				// 查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App\Http\Validator\Web\Users\xxx
-				users.GET("index", validatorFactory.Create(consts.ValidatorPrefix+"UsersShow"))
+				// 查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/Http/Validator/Web/Users/xxx
+				users.GET("index", validatorFactory.Create(consts.ValidatorPrefix+"UsersList"))
 				// 新增
-				users.POST("create", validatorFactory.Create(consts.ValidatorPrefix+"UsersStore"))
+				users.POST("create", validatorFactory.Create(consts.ValidatorPrefix+"UsersInsert"))
 				// 更新
 				users.POST("edit", validatorFactory.Create(consts.ValidatorPrefix+"UsersUpdate"))
 				// 删除
 				users.POST("delete", validatorFactory.Create(consts.ValidatorPrefix+"UsersDestroy"))
 			}
 			//文件上传公共路由
-			uploadFiles := backend.Group("upload/")
+			uploadFiles := backend.Group("upload")
 			{
 				uploadFiles.POST("files", validatorFactory.Create(consts.ValidatorPrefix+"UploadFiles"))
 			}

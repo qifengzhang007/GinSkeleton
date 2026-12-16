@@ -29,9 +29,7 @@ const (
 	ErrorsGormDBCreateParamsNotPtr string = "gorm Create 函数的参数必须是一个指针"
 	ErrorsGormDBUpdateParamsNotPtr string = "gorm 的 Update、Save 函数的参数必须是一个指针(GinSkeleton ≥ v1.5.29 版本新增验证，为了完美支持 gorm 的所有回调函数,请在参数前面添加 & )"
 	//redis部分
-	ErrorsRedisInitConnFail string = "初始化redis连接池失败"
-	ErrorsRedisAuthFail     string = "Redis Auth 鉴权失败，密码错误"
-	ErrorsRedisGetConnFail  string = "Redis 从连接池获取一个连接失败，超过最大重试次数"
+	ErrorsRedisGetConnFail string = "Redis 从连接池获取一个连接失败，超过最大重试次数"
 	// 表单参数验证器未通过时的错误
 	ErrorsValidatorNotExists      string = "不存在的验证器"
 	ErrorsValidatorTransInitFail  string = "validator的翻译器初始化错误"

@@ -1,11 +1,13 @@
-package model
+package users
 
 import (
 	"ginskeleton/app/global/variable"
+	"ginskeleton/app/model"
 	"ginskeleton/app/service/users/token_cache_redis"
 	"ginskeleton/app/utils/md5_encrypt"
-	"go.uber.org/zap"
 	"time"
+
+	"go.uber.org/zap"
 )
 
 // 操作数据库喜欢使用gorm自带语法的开发者可以参考 GinSkeleton-Admin 系统相关代码
@@ -16,11 +18,11 @@ import (
 // 参数说明： 传递空值，默认使用 配置文件选项：UseDbType（mysql）
 
 func CreateUserFactory(sqlType string) *UsersModel {
-	return &UsersModel{BaseModel: BaseModel{DB: UseDbConn(sqlType)}}
+	return &UsersModel{BaseModel: model.BaseModel{DB: model.UseDbConn(sqlType)}}
 }
 
 type UsersModel struct {
-	BaseModel
+	model.BaseModel
 	UserName    string `gorm:"column:user_name" json:"user_name"`
 	Pass        string `json:"-"`
 	Phone       string `json:"phone"`
@@ -198,7 +200,7 @@ func (u *UsersModel) counts(userName string) (counts int64) {
 }
 
 // 查询（根据关键词模糊查询）
-func (u *UsersModel) Show(userName string, limitStart, limitItems int) (counts int64, temp []UsersModel) {
+func (u *UsersModel) List(userName string, limitStart, limitItems int) (counts int64, temp []UsersModel) {
 	if counts = u.counts(userName); counts > 0 {
 		sql := "SELECT  `id`, `user_name`, `real_name`, `phone`,last_login_ip, `status`,created_at,updated_at  FROM  `tb_users`  WHERE `status`=1 and   user_name like ? LIMIT ?,?"
 		if res := u.Raw(sql, "%"+userName+"%", limitStart, limitItems).Find(&temp); res.RowsAffected > 0 {
@@ -209,7 +211,7 @@ func (u *UsersModel) Show(userName string, limitStart, limitItems int) (counts i
 }
 
 // 新增
-func (u *UsersModel) Store(userName string, pass string, realName string, phone string, remark string) bool {
+func (u *UsersModel) InsertData(userName string, pass string, realName string, phone string, remark string) bool {
 	sql := "INSERT  INTO tb_users(user_name,pass,real_name,phone,remark) SELECT ?,?,?,?,? FROM DUAL   WHERE NOT EXISTS (SELECT 1  FROM tb_users WHERE  user_name=?)"
 	if u.Exec(sql, userName, pass, realName, phone, remark, userName).RowsAffected > 0 {
 		return true
@@ -225,7 +227,7 @@ func (u *UsersModel) UpdateDataCheckUserNameIsUsed(userId int, userName string) 
 }
 
 // 更新
-func (u *UsersModel) Update(id int, userName string, pass string, realName string, phone string, remark string, clientIp string) bool {
+func (u *UsersModel) UpdateData(id int, userName string, pass string, realName string, phone string, remark string, clientIp string) bool {
 	sql := "update tb_users set user_name=?,pass=?,real_name=?,phone=?,remark=?  WHERE status=1 AND id=?"
 	if u.Exec(sql, userName, pass, realName, phone, remark, id).RowsAffected >= 0 {
 		if u.OauthResetToken(id, pass, clientIp) {

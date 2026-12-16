@@ -24,10 +24,10 @@ func WebRegisterValidator() {
 	containers.Set(key, users.RefreshToken{})
 
 	// Users基本操作（CURD）
-	key = consts.ValidatorPrefix + "UsersShow"
-	containers.Set(key, users.Show{})
-	key = consts.ValidatorPrefix + "UsersStore"
-	containers.Set(key, users.Store{})
+	key = consts.ValidatorPrefix + "UsersList"
+	containers.Set(key, users.List{})
+	key = consts.ValidatorPrefix + "UsersInsert"
+	containers.Set(key, users.Insert{})
 	key = consts.ValidatorPrefix + "UsersUpdate"
 	containers.Set(key, users.Update{})
 	key = consts.ValidatorPrefix + "UsersDestroy"

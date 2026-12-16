@@ -6,10 +6,11 @@ import (
 	"ginskeleton/app/global/my_errors"
 	"ginskeleton/app/global/variable"
 	"ginskeleton/app/http/middleware/my_jwt"
-	"ginskeleton/app/model"
+	"ginskeleton/app/model/users"
 	"ginskeleton/app/service/users/token_cache_redis"
-	"github.com/dgrijalva/jwt-go"
 	"time"
+
+	"github.com/dgrijalva/jwt-go"
 )
 
 // CreateUserFactory 创建 userToken 工厂
@@ -45,7 +46,7 @@ func (u *userToken) RecordLoginToken(userToken, clientIp string) bool {
 	if customClaims, err := u.userJwt.ParseToken(userToken); err == nil {
 		userId := customClaims.UserId
 		expiresAt := customClaims.ExpiresAt
-		return model.CreateUserFactory("").OauthLoginToken(userId, userToken, expiresAt, clientIp)
+		return users.CreateUserFactory("").OauthLoginToken(userId, userToken, expiresAt, clientIp)
 	} else {
 		return false
 	}
@@ -58,7 +59,7 @@ func (u *userToken) TokenIsMeetRefreshCondition(token string) bool {
 	switch code {
 	case consts.JwtTokenOK, consts.JwtTokenExpired:
 		//在数据库的存储信息是否也符合过期刷新刷新条件
-		if model.CreateUserFactory("").OauthRefreshConditionCheck(customClaims.UserId, token) {
+		if users.CreateUserFactory("").OauthRefreshConditionCheck(customClaims.UserId, token) {
 			return true
 		}
 	}
@@ -73,7 +74,7 @@ func (u *userToken) RefreshToken(oldToken, clientIp string) (newToken string, re
 		if customClaims, err := u.userJwt.ParseToken(newToken); err == nil {
 			userId := customClaims.UserId
 			expiresAt := customClaims.ExpiresAt
-			if model.CreateUserFactory("").OauthRefreshToken(userId, expiresAt, oldToken, newToken, clientIp) {
+			if users.CreateUserFactory("").OauthRefreshToken(userId, expiresAt, oldToken, newToken, clientIp) {
 				return newToken, true
 			}
 		}
@@ -117,7 +118,7 @@ func (u *userToken) IsEffective(token string) bool {
 			}
 		}
 		//2.token符合token本身的规则以后，继续在数据库校验是不是符合本系统其他设置，例如：一个用户默认只允许10个账号同时在线（10个token同时有效）
-		if model.CreateUserFactory("").OauthCheckTokenIsOk(customClaims.UserId, token) {
+		if users.CreateUserFactory("").OauthCheckTokenIsOk(customClaims.UserId, token) {
 			return true
 		}
 	}

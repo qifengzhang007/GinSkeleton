@@ -3,12 +3,13 @@ package web
 import (
 	"ginskeleton/app/global/consts"
 	"ginskeleton/app/global/variable"
-	"ginskeleton/app/model"
+	"ginskeleton/app/model/users"
 	"ginskeleton/app/service/users/curd"
 	userstoken "ginskeleton/app/service/users/token"
 	"ginskeleton/app/utils/response"
-	"github.com/gin-gonic/gin"
 	"time"
+
+	"github.com/gin-gonic/gin"
 )
 
 type Users struct {
@@ -34,7 +35,7 @@ func (u *Users) Login(context *gin.Context) {
 	userName := context.GetString(consts.ValidatorPrefix + "user_name")
 	pass := context.GetString(consts.ValidatorPrefix + "pass")
 	phone := context.GetString(consts.ValidatorPrefix + "phone")
-	userModelFact := model.CreateUserFactory("")
+	userModelFact := users.CreateUserFactory("")
 	userModel := userModelFact.Login(userName, pass)
 
 	if userModel != nil {
@@ -76,29 +77,29 @@ func (u *Users) RefreshToken(context *gin.Context) {
 // 参考地址：https://gitee.com/daitougege/GinSkeleton/blob/master/docs/concise.md
 // 您也可以参考 Admin 项目地址：https://gitee.com/daitougege/gin-skeleton-admin-backend/ 中， app/model/  提供的示例语法
 
-// 3.用户查询（show）
-func (u *Users) Show(context *gin.Context) {
+// 3.用户查询（List）
+func (u *Users) List(context *gin.Context) {
 	userName := context.GetString(consts.ValidatorPrefix + "user_name")
 	page := context.GetFloat64(consts.ValidatorPrefix + "page")
 	limit := context.GetFloat64(consts.ValidatorPrefix + "limit")
 	limitStart := (page - 1) * limit
-	counts, showlist := model.CreateUserFactory("").Show(userName, int(limitStart), int(limit))
-	if counts > 0 && showlist != nil {
-		response.Success(context, consts.CurdStatusOkMsg, gin.H{"counts": counts, "list": showlist})
+	counts, list := users.CreateUserFactory("").List(userName, int(limitStart), int(limit))
+	if counts > 0 && list != nil {
+		response.Success(context, consts.CurdStatusOkMsg, gin.H{"counts": counts, "list": list})
 	} else {
 		response.Fail(context, consts.CurdSelectFailCode, consts.CurdSelectFailMsg, "")
 	}
 }
 
-// 4.用户新增(store)
-func (u *Users) Store(context *gin.Context) {
+// 4.用户新增(insert)
+func (u *Users) Insert(context *gin.Context) {
 	userName := context.GetString(consts.ValidatorPrefix + "user_name")
 	pass := context.GetString(consts.ValidatorPrefix + "pass")
 	realName := context.GetString(consts.ValidatorPrefix + "real_name")
 	phone := context.GetString(consts.ValidatorPrefix + "phone")
 	remark := context.GetString(consts.ValidatorPrefix + "remark")
 
-	if curd.CreateUserCurdFactory().Store(userName, pass, realName, phone, remark) {
+	if curd.CreateUserCurdFactory().InsertData(userName, pass, realName, phone, remark) {
 		response.Success(context, consts.CurdStatusOkMsg, "")
 	} else {
 		response.Fail(context, consts.CurdCreatFailCode, consts.CurdCreatFailMsg, "")
@@ -117,7 +118,7 @@ func (u *Users) Update(context *gin.Context) {
 	userIp := context.ClientIP()
 
 	// 检查正在修改的用户名是否被其他人使用
-	if model.CreateUserFactory("").UpdateDataCheckUserNameIsUsed(int(userId), userName) > 0 {
+	if users.CreateUserFactory("").UpdateDataCheckUserNameIsUsed(int(userId), userName) > 0 {
 		response.Fail(context, consts.CurdUpdateFailCode, consts.CurdUpdateFailMsg+", "+userName+" 已经被其他人使用", "")
 		return
 	}
@@ -136,7 +137,7 @@ func (u *Users) Update(context *gin.Context) {
 func (u *Users) Destroy(context *gin.Context) {
 	//表单参数验证中的int、int16、int32 、int64、float32、float64等数字键（字段），请统一使用 GetFloat64() 获取，其他函数无效
 	userId := context.GetFloat64(consts.ValidatorPrefix + "id")
-	if model.CreateUserFactory("").Destroy(int(userId)) {
+	if users.CreateUserFactory("").Destroy(int(userId)) {
 		response.Success(context, consts.CurdStatusOkMsg, "")
 	} else {
 		response.Fail(context, consts.CurdDeleteFailCode, consts.CurdDeleteFailMsg, "")

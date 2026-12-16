@@ -1,6 +1,10 @@
 /.idea/
 .idea/
+.openidea/
+.vscode/
+.screenshots/
 .idea
 /storage/logs/*
 /storage/uploaded/*
 /public/storage
+docs-api-mcp/docs-api-mcp.exe
