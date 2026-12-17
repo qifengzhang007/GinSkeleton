@@ -3,9 +3,9 @@
 <a id="post-admin-users-register"></a>
 ### 接口名称：关于路由的第二个参数用法说明
 POST  /admin/users/register
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -40,9 +40,9 @@ POST  /admin/users/register
 <a id="post-admin-users-login"></a>
 ### 接口名称：不需要验证码即可登陆
 POST  /admin/users/login
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ POST  /admin/users/login
 <a id="post-admin-users-refreshtoken"></a>
 ### 接口名称：刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token
 POST  /admin/users/refreshtoken
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -104,9 +104,9 @@ POST  /admin/users/refreshtoken
 <a id="get-admin-users-list"></a>
 ### 接口名称：查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/H…
 GET  /admin/users/list
-鉴权：需要 token        入参类型：query
+鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例
 
-入参：
+入参类型 - query - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -149,14 +149,14 @@ GET  /admin/users/list
 }
 ```
 
-出参来源：真实采样（2026-12-17 13:31:28）
+出参来源：真实采样（2026-12-17 14:51:10）
 
 <a id="post-admin-users-create"></a>
 ### 接口名称：新增
 POST  /admin/users/create
-鉴权：需要 token        入参类型：form-data
+鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -193,9 +193,9 @@ POST  /admin/users/create
 <a id="post-admin-users-edit"></a>
 ### 接口名称：更新
 POST  /admin/users/edit
-鉴权：需要 token        入参类型：form-data
+鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |
@@ -234,9 +234,9 @@ POST  /admin/users/edit
 <a id="post-admin-users-delete"></a>
 ### 接口名称：删除
 POST  /admin/users/delete
-鉴权：需要 token        入参类型：form-data
+鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例
 
-入参：
+入参类型 - form-data - 示例：
 
 | 字段名称 | 类型 | 入参类型 | 是否必填 | 示例值 | 字段含义解释 |
 | --- | --- | --- | --- | --- | --- |

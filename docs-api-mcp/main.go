@@ -595,7 +595,7 @@ func sectionSingleParam(section string) string {
 	inTable := false
 	for _, line := range strings.Split(section, "\n") {
 		line = strings.TrimSpace(line)
-		if line == "入参：" {
+		if line == "入参：" || strings.HasPrefix(line, "入参类型 -") {
 			inTable = true
 			continue
 		}

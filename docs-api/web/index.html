@@ -28,9 +28,20 @@ body { font-family: "Microsoft YaHei", "PingFang SC", Consolas, sans-serif; font
 .intro-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px 24px; margin-bottom: 24px; }
 .intro-box h2 { font-size: 18px; margin-bottom: 12px; color: #0f172a; }
 .intro-box h3 { font-size: 15px; margin: 14px 0 6px; color: #1e293b; }
+.intro-box h4 { font-size: 14px; margin: 12px 0 4px; color: #1e293b; }
+.intro-box h5 { font-size: 13px; margin: 10px 0 4px; color: #1e293b; }
 .intro-box p { line-height: 1.9; margin: 6px 0; color: #334155; }
-.intro-box ul { padding-left: 22px; line-height: 1.9; color: #334155; }
+.intro-box ul, .intro-box ol { padding-left: 22px; line-height: 1.9; color: #334155; }
+.intro-box li { margin: 2px 0; }
 .intro-box blockquote { border-left: 3px solid #93c5fd; background: #eff6ff; color: #1e40af; padding: 8px 14px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+.intro-box table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+.intro-box th, .intro-box td { border: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; word-break: break-all; }
+.intro-box th { background: #f1f5f9; }
+.intro-box code { background: #f1f5f9; border-radius: 3px; padding: 1px 6px; font-size: 12px; color: #be185d; }
+.intro-box pre { background: #f5f7fa; color: #1f2937; border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 12px; line-height: 1.6; margin: 10px 0; }
+.intro-box pre code { background: transparent; padding: 0; color: inherit; }
+.intro-box hr { border: none; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+.intro-box a { color: #0369a1; }
 .group-apis .m { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 3px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
 .m-get { background: #064e3b; color: #6ee7b7; }
 .m-post { background: #78350f; color: #fcd34d; }
@@ -81,18 +92,18 @@ body.resizing { user-select: none; cursor: col-resize; }
 <div class="layout">
 <aside class="sidebar">
 <h1>GinSkeleton</h1>
-<div class="meta">MCP：gs-mcp-api<br>生成时间：2026-12-17 13:31:28<br>共 5 个路由组</div>
+<div class="meta">MCP：gs-mcp-api<br>生成时间：2026-12-17 14:51:10<br>共 5 个路由组</div>
 <div class="search-box">
 <input type="text" id="search-input" placeholder="搜索路由组 / 接口地址" onkeydown="if(event.key==='Enter'){searchMenu()}">
 <button onclick="searchMenu()" title="搜索">&#128269;</button>
 </div>
 <div class="search-empty" id="search-empty">未找到匹配的路由组或接口</div>
-<a class="intro-link active" onclick="showPanel('panel-intro'); setActive(this)">0. 项目介绍</a>
+<a class="intro-link active" onclick="openIntro(this)">0. 项目介绍</a>
 <a class="nav-link" onclick="showPanel('panel-auth'); setActive(this)">一、接口授权说明</a>
 <nav><div class="group"><div class="group-head closed" onclick="openGroup(this, 'group-root')"><span class="caret">▼</span><span class="g-num">1.</span><span class="g-name">root</span><span class="g-comment"></span><span class="g-count">2</span></div><ul class="group-apis closed"><li><a onclick="openApi(this, 'group-root', 'get-')" title="GET / GET"><span class="m m-get">GET</span>/</a></li><li><a onclick="openApi(this, 'group-root', 'get-public-*filepath')" title="GET /public/*filepath 处理静态资源（不建议gin框架处理静态资源，参见 public/readme.md 说明 ）"><span class="m m-get">GET</span>/public/*filepath</a></li></ul></div><div class="group"><div class="group-head closed" onclick="openGroup(this, 'group-captcha')"><span class="caret">▼</span><span class="g-num">2.</span><span class="g-name">captcha</span><span class="g-comment">创建一个验证码路由</span><span class="g-count">3</span></div><ul class="group-apis closed"><li><a onclick="openApi(this, 'group-captcha', 'get-captcha')" title="GET /captcha/ 验证码业务，该业务无需专门校验参数，所以可以直接调用控制器"><span class="m m-get">GET</span>/captcha/</a></li><li><a onclick="openApi(this, 'group-captcha', 'get-captcha--captcha_id')" title="GET /captcha/:captcha_id :captcha_id"><span class="m m-get">GET</span>/captcha/:captcha_id</a></li><li><a onclick="openApi(this, 'group-captcha', 'get-captcha--captcha_id--captcha_value')" title="GET /captcha/:captcha_id/:captcha_value :captcha_value"><span class="m m-get">GET</span>/captcha/:captcha_id/:captcha_value</a></li></ul></div><div class="group"><div class="group-head closed" onclick="openGroup(this, 'group-admin')"><span class="caret">▼</span><span class="g-num">3.</span><span class="g-name">admin</span><span class="g-comment">创建一个后端接口路由组</span><span class="g-count">1</span></div><ul class="group-apis closed"><li><a onclick="openApi(this, 'group-admin', 'get-admin-ws')" title="GET /admin/ws 创建一个websocket,如果ws需要账号密码登录才能使用，就写在需要鉴权的分组，这里暂定是开放式…"><span class="m m-get">GET</span>/admin/ws</a></li></ul></div><div class="group"><div class="group-head closed" onclick="openGroup(this, 'group-users')"><span class="caret">▼</span><span class="g-num">4.</span><span class="g-name">users</span><span class="g-comment">用户组路由</span><span class="g-count">7</span></div><ul class="group-apis closed"><li><a onclick="openApi(this, 'group-users', 'post-admin-users-register')" title="POST /admin/users/register 关于路由的第二个参数用法说明"><span class="m m-post">POST</span>/admin/users/register</a></li><li><a onclick="openApi(this, 'group-users', 'post-admin-users-login')" title="POST /admin/users/login 不需要验证码即可登陆"><span class="m m-post">POST</span>/admin/users/login</a></li><li><a onclick="openApi(this, 'group-users', 'post-admin-users-refreshtoken')" title="POST /admin/users/refreshtoken 刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token"><span class="m m-post">POST</span>/admin/users/refreshtoken</a></li><li><a onclick="openApi(this, 'group-users', 'get-admin-users-list')" title="GET /admin/users/list 查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/H…"><span class="m m-get">GET</span>/admin/users/list</a></li><li><a onclick="openApi(this, 'group-users', 'post-admin-users-create')" title="POST /admin/users/create 新增"><span class="m m-post">POST</span>/admin/users/create</a></li><li><a onclick="openApi(this, 'group-users', 'post-admin-users-edit')" title="POST /admin/users/edit 更新"><span class="m m-post">POST</span>/admin/users/edit</a></li><li><a onclick="openApi(this, 'group-users', 'post-admin-users-delete')" title="POST /admin/users/delete 删除"><span class="m m-post">POST</span>/admin/users/delete</a></li></ul></div><div class="group"><div class="group-head closed" onclick="openGroup(this, 'group-upload')"><span class="caret">▼</span><span class="g-num">5.</span><span class="g-name">upload</span><span class="g-comment">文件上传公共路由</span><span class="g-count">1</span></div><ul class="group-apis closed"><li><a onclick="openApi(this, 'group-upload', 'post-admin-upload-files')" title="POST /admin/upload/files files"><span class="m m-post">POST</span>/admin/upload/files</a></li></ul></div><a class="nav-link" onclick="showPanel('panel-pending'); setActive(this)">待补充清单</a>
 </nav>
 </aside>
-<div class="resizer" id="resizer" title="拖动调整宽度"></div><main class="content"><div class="content-inner"><div class="doc-title">GinSkeleton 接口文档（web 入口）</div><div class="doc-desc">GinSkeleton 基于gin路由包封装的后端Api接口骨架</div><div class="doc-meta">MCP 名称：gs-mcp-api ｜ 数据生成时间：2026-12-17 13:31:28</div><section class="intro-box panel active" id="panel-intro"><h2>项目介绍</h2><blockquote>本章为手动维护内容：请直接编辑 docs-api/web/project-intro.md，重新生成接口文档时不会被覆盖。</blockquote><h3>基本信息</h3><ul><li>项目名称：</li><li>项目版本：</li><li>维护人员：</li><li>最近更新：</li></ul><h3>项目简介</h3><p>（请在此简要描述项目的业务背景、服务对象与核心功能）</p><h3>技术栈</h3><ul><li>后端：Go + Gin + GORM</li><li>数据库：MySQL</li><li>中间件：Redis、RabbitMQ</li></ul><h3>快速开始</h3><p>（请描述如何启动服务、登录账号获取方式、访问地址等）</p><h3>注意事项</h3><p>（其他需要阅读者了解的信息，如：授权流程、部署要求等）</p></section><div class="auth-box panel" id="panel-auth"><h2>一、接口授权说明</h2><ol><li><b>获取验证码</b>：GET <code>/captcha/</code> 返回验证码 id 与图片地址，登录前必须先获取。</li><li><b>登录获取 token</b>：POST <code>/admin/users/login</code> 表单：<code>captcha_id</code>、<code>captcha_value</code>、<code>user_name</code>、<code>pass</code>。</li><li><b>请求携带 token</b>：Header <code>Authorization: Bearer &lt;token&gt;</code>，有效期 28800 秒。</li><li><b>刷新 token</b>：POST <code>/admin/users/refreshtoken</code>，过期后 86400 秒内可用旧 token 换新 token。</li><li><b>接口权限</b>：按用户所属组织机构节点 + 接口路径 + 请求方式校验（casbin），无权限返回 HTTP 405。</li><li><b>统一响应格式与错误码</b>：<code>{"code":200,"msg":"Success","data":{}}</code>；200 成功、401 token 失效、405 无接口权限、400 参数校验失败。</li></ol></div><section class="group panel" id="group-root"><h2>1、root</h2><a id="get-"></a><div class="api-block"><h3>接口名称：GET</h3><div class="api-line">GET  /</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line"><b>（未获取出参）</b></div><div class="src warn">出参来源：未采样（响应不是合法 json）</div></div><a id="get-public-*filepath"></a><div class="api-block"><h3>接口名称：处理静态资源（不建议gin框架处理静态资源，参见 public/readme.md 说明 ）</h3><div class="api-line">GET  /public/*filepath</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line"><b>（未获取出参）</b></div><div class="src warn">出参来源：未采样（HTTP 404，参数校验或业务失败）</div></div></section><section class="group panel" id="group-captcha"><h2>2、captcha 创建一个验证码路由</h2><a id="get-captcha"></a><div class="api-block"><h3>接口名称：验证码业务，该业务无需专门校验参数，所以可以直接调用控制器</h3><div class="api-line">GET  /captcha/</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><pre><code>{
+<div class="resizer" id="resizer" title="拖动调整宽度"></div><main class="content"><div class="content-inner"><div class="doc-title">GinSkeleton 接口文档（web 入口）</div><div class="doc-desc">GinSkeleton 基于gin路由包封装的后端Api接口骨架</div><div class="doc-meta">MCP 名称：gs-mcp-api ｜ 数据生成时间：2026-12-17 14:51:10</div><section class="intro-box panel active" id="panel-intro"><div id="project-intro-body"><h2>项目介绍</h2><ul><li>1、GinSkeleton 接口文档由  gs-mcp-api 生成，当前文件主要用于介绍的基本信息、以及接口的使用方式，注意事项等.</li><li>2、当前文件不会二次覆盖，因此个性化的内容请手动在这里编辑。</li></ul><h3>基本信息</h3><ul><li>项目名称：GinSkeleton</li><li>项目版本：1.7.0</li><li>最近更新：2026-12-217</li></ul><h3>接口主要分为鉴权类和非鉴权类</h3><h3>鉴权类接口都需要在请求头中添加 Authorization 字段，值为 Bearer + 令牌 。</h3><blockquote>文档中后续涉及到需要鉴权的接口，都按照如下格式提交header参数.</blockquote><ul><li>1、例如用户列表查询： /admin/users/list 。</li></ul><p>GET，/admin/users/list   。</p><p>Header 头中 Authorization 字段值格式：Bearer+(空格)+(token), 这个是行业标准。</p><p>| 参数字段 | 参数属性 | 类型 | 说明 | 默认值 |</p><p>| --- | --- | --- | --- | --- |</p><p>| Authorization | Headers | string | 必填 | Bearer eyJhbG... |</p><p>| Accept | Headers | string | 其他参数示例 | application/json |</p></div></section><div class="auth-box panel" id="panel-auth"><h2>一、接口授权说明</h2><ol><li><b>获取验证码</b>：GET <code>/captcha/</code> 返回验证码 id 与图片地址，登录前必须先获取。</li><li><b>登录获取 token</b>：POST <code>/admin/users/login</code> 表单：<code>captcha_id</code>、<code>captcha_value</code>、<code>user_name</code>、<code>pass</code>。</li><li><b>请求携带 token</b>：Header <code>Authorization: Bearer &lt;token&gt;</code>，有效期 28800 秒。</li><li><b>刷新 token</b>：POST <code>/admin/users/refreshtoken</code>，过期后 86400 秒内可用旧 token 换新 token。</li><li><b>接口权限</b>：按用户所属组织机构节点 + 接口路径 + 请求方式校验（casbin），无权限返回 HTTP 405。</li><li><b>统一响应格式与错误码</b>：<code>{"code":200,"msg":"Success","data":{}}</code>；200 成功、401 token 失效、405 无接口权限、400 参数校验失败。</li></ol></div><section class="group panel" id="group-root"><h2>1、root</h2><a id="get-"></a><div class="api-block"><h3>接口名称：GET</h3><div class="api-line">GET  /</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line"><b>（未获取出参）</b></div><div class="src warn">出参来源：未采样（响应不是合法 json）</div></div><a id="get-public-*filepath"></a><div class="api-block"><h3>接口名称：处理静态资源（不建议gin框架处理静态资源，参见 public/readme.md 说明 ）</h3><div class="api-line">GET  /public/*filepath</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line"><b>（未获取出参）</b></div><div class="src warn">出参来源：未采样（HTTP 404，参数校验或业务失败）</div></div></section><section class="group panel" id="group-captcha"><h2>2、captcha 创建一个验证码路由</h2><a id="get-captcha"></a><div class="api-block"><h3>接口名称：验证码业务，该业务无需专门校验参数，所以可以直接调用控制器</h3><div class="api-line">GET  /captcha/</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><pre><code>{
   &#34;code&#34;: 200,  // 业务状态码
   &#34;msg&#34;: &#34;验证码信息&#34;,  // 提示信息
   &#34;data&#34;: {
@@ -102,17 +113,17 @@ body.resizing { user-select: none; cursor: col-resize; }
     &#34;verify&#34;: &#34;/captcha/3ykAx2Bnw5CzsPWfY6kH/这里替换为正确的验证码进行验证&#34;,  // 校验验证码的接口地址（需将末尾中文提示替换为正确的验证码值）
   }  // 业务数据
 }
-</code></pre><div class="src">出参格式示例：验证码每次请求动态生成（id、图片地址均会变化），以上仅为出参格式示例</div></div><a id="get-captcha--captcha_id"></a><div class="api-block"><h3>接口名称：:captcha_id</h3><div class="api-line">GET  /captcha/:captcha_id</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line">请求成功时直接返回 PNG 图片二进制流（响应头 Content-Type: image/png），无 JSON 响应体；参数无效时返回统一 JSON 错误，格式示例如下：</div><pre><code>{
+</code></pre><div class="src">出参格式示例：验证码每次请求动态生成（id、图片地址均会变化），以上仅为出参格式示例</div></div><a id="get-captcha--captcha_id"></a><div class="api-block"><h3>接口名称：:captcha_id</h3><div class="api-line">GET  /captcha/:captcha_id</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><div class="api-line">请求成功时直接返回 PNG 图片二进制流（响应头 Content-Type: image/png），无 JSON 响应体；参数无效时返回统一 JSON 错误，格式示例如下：</div><pre><code>{
   &#34;code&#34;: -400350,  // 业务状态码
   &#34;msg&#34;: &#34;获取验证码：提交的验证码参数无效,请检查验证码ID以及文件名后缀是否完整&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src">出参格式示例：验证码图片每次请求动态生成，以上仅为出参格式示例</div></div><a id="get-captcha--captcha_id--captcha_value"></a><div class="api-block"><h3>接口名称：:captcha_value</h3><div class="api-line">GET  /captcha/:captcha_id/:captcha_value</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><pre><code>{
+</code></pre><div class="src">出参格式示例：验证码图片每次请求动态生成，以上仅为出参格式示例</div></div><a id="get-captcha--captcha_id--captcha_value"></a><div class="api-block"><h3>接口名称：:captcha_value</h3><div class="api-line">GET  /captcha/:captcha_id/:captcha_value</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><div class="api-line">无参数验证器（直接调用控制器，无表单参数定义）</div><div class="api-line"><b>出参：</b></div><pre><code>{
   &#34;code&#34;: 200,  // 业务状态码
   &#34;msg&#34;: &#34;验证码校验通过&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src">出参格式示例：校验成功与失败均返回统一 JSON 结构（校验失败示例：code=-400355、msg=验证码校验失败），以上仅为出参格式示例</div></div></section><section class="group panel" id="group-admin"><h2>3、admin 创建一个后端接口路由组</h2><a id="get-admin-ws"></a><div class="api-block"><h3>接口名称：创建一个websocket,如果ws需要账号密码登录才能使用，就写在需要鉴权的分组，这里暂定是开放式…</h3><div class="api-line">GET  /admin/ws</div><div class="api-line">鉴权：无需 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>token</td><td>string</td><td>query</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（query）：</div><pre><code>{
+</code></pre><div class="src">出参格式示例：校验成功与失败均返回统一 JSON 结构（校验失败示例：code=-400355、msg=验证码校验失败），以上仅为出参格式示例</div></div></section><section class="group panel" id="group-admin"><h2>3、admin 创建一个后端接口路由组</h2><a id="get-admin-ws"></a><div class="api-block"><h3>接口名称：创建一个websocket,如果ws需要账号密码登录才能使用，就写在需要鉴权的分组，这里暂定是开放式…</h3><div class="api-line">GET  /admin/ws</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>token</td><td>string</td><td>query</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（query）：</div><pre><code>{
   &#34;token&#34;: &#34;示例内容&#34;
 }
 </code></pre><div class="api-line"><b>出参：</b></div><div class="api-line">WebSocket 握手连接成功后，服务端仅返回一次如下消息；后续消息（心跳 ping、业务推送等）由程序动态传输，无固定格式：</div><pre><code>{
@@ -120,7 +131,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;ws连接成功&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src">出参格式示例：以上仅为连接成功时的出参格式示例</div></div></section><section class="group panel" id="group-users"><h2>4、users 用户组路由</h2><a id="post-admin-users-register"></a><div class="api-block"><h3>接口名称：关于路由的第二个参数用法说明</h3><div class="api-line">POST  /admin/users/register</div><div class="api-line">鉴权：无需 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr><tr><td>card_no</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src">出参格式示例：以上仅为连接成功时的出参格式示例</div></div></section><section class="group panel" id="group-users"><h2>4、users 用户组路由</h2><a id="post-admin-users-register"></a><div class="api-block"><h3>接口名称：关于路由的第二个参数用法说明</h3><div class="api-line">POST  /admin/users/register</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr><tr><td>card_no</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;card_no&#34;: &#34;&#34;,
   &#34;pass&#34;: &#34;示例内容&#34;,
   &#34;phone&#34;: &#34;&#34;,
@@ -131,7 +142,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-login"></a><div class="api-block"><h3>接口名称：不需要验证码即可登陆</h3><div class="api-line">POST  /admin/users/login</div><div class="api-line">鉴权：无需 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-login"></a><div class="api-block"><h3>接口名称：不需要验证码即可登陆</h3><div class="api-line">POST  /admin/users/login</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;pass&#34;: &#34;示例内容&#34;,
   &#34;user_name&#34;: &#34;示例内容&#34;
 }
@@ -140,7 +151,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-refreshtoken"></a><div class="api-block"><h3>接口名称：刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token</h3><div class="api-line">POST  /admin/users/refreshtoken</div><div class="api-line">鉴权：无需 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>token</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-refreshtoken"></a><div class="api-block"><h3>接口名称：刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token</h3><div class="api-line">POST  /admin/users/refreshtoken</div><div class="api-line">鉴权：无需 token</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>token</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;token&#34;: &#34;示例内容&#34;
 }
 </code></pre><div class="api-line"><b>出参：</b></div><pre><code>{
@@ -148,7 +159,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="get-admin-users-list"></a><div class="api-block"><h3>接口名称：查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/H…</h3><div class="api-line">GET  /admin/users/list</div><div class="api-line">鉴权：需要 token        入参类型：query</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>query</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>page</td><td>float64</td><td>query</td><td>否</td><td>1</td><td></td></tr><tr><td>limit</td><td>float64</td><td>query</td><td>否</td><td>1</td><td></td></tr></table><div class="api-line">入参示例（query）：</div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="get-admin-users-list"></a><div class="api-block"><h3>接口名称：查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/H…</h3><div class="api-line">GET  /admin/users/list</div><div class="api-line">鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例</div><div class="api-line"><b>入参类型 - query - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>query</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>page</td><td>float64</td><td>query</td><td>否</td><td>1</td><td></td></tr><tr><td>limit</td><td>float64</td><td>query</td><td>否</td><td>1</td><td></td></tr></table><div class="api-line">入参示例（query）：</div><pre><code>{
   &#34;limit&#34;: 1,
   &#34;page&#34;: 1,
   &#34;user_name&#34;: &#34;示例内容&#34;
@@ -173,7 +184,7 @@ body.resizing { user-select: none; cursor: col-resize; }
     ]  // 用户列表
   }  // 业务数据
 }
-</code></pre><div class="src">出参来源：真实采样（2026-12-17 13:31:28）</div></div><a id="post-admin-users-create"></a><div class="api-block"><h3>接口名称：新增</h3><div class="api-line">POST  /admin/users/create</div><div class="api-line">鉴权：需要 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>real_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>remark</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src">出参来源：真实采样（2026-12-17 14:51:10）</div></div><a id="post-admin-users-create"></a><div class="api-block"><h3>接口名称：新增</h3><div class="api-line">POST  /admin/users/create</div><div class="api-line">鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>real_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>remark</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;pass&#34;: &#34;示例内容&#34;,
   &#34;phone&#34;: &#34;示例内容&#34;,
   &#34;real_name&#34;: &#34;示例内容&#34;,
@@ -185,7 +196,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-edit"></a><div class="api-block"><h3>接口名称：更新</h3><div class="api-line">POST  /admin/users/edit</div><div class="api-line">鉴权：需要 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>id</td><td>float64</td><td>form-data</td><td>是</td><td>1</td><td></td></tr><tr><td>real_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>remark</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-edit"></a><div class="api-block"><h3>接口名称：更新</h3><div class="api-line">POST  /admin/users/edit</div><div class="api-line">鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>user_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>pass</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>id</td><td>float64</td><td>form-data</td><td>是</td><td>1</td><td></td></tr><tr><td>real_name</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>phone</td><td>string</td><td>form-data</td><td>是</td><td>示例内容</td><td></td></tr><tr><td>remark</td><td>string</td><td>form-data</td><td>否</td><td></td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;id&#34;: 1,
   &#34;pass&#34;: &#34;示例内容&#34;,
   &#34;phone&#34;: &#34;示例内容&#34;,
@@ -198,7 +209,7 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-delete"></a><div class="api-block"><h3>接口名称：删除</h3><div class="api-line">POST  /admin/users/delete</div><div class="api-line">鉴权：需要 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>id</td><td>float64</td><td>form-data</td><td>是</td><td>1</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div><a id="post-admin-users-delete"></a><div class="api-block"><h3>接口名称：删除</h3><div class="api-line">POST  /admin/users/delete</div><div class="api-line">鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr><tr><td>id</td><td>float64</td><td>form-data</td><td>是</td><td>1</td><td></td></tr></table><div class="api-line">入参示例（form-data）：</div><pre><code>{
   &#34;id&#34;: 1
 }
 </code></pre><div class="api-line"><b>出参：</b></div><pre><code>{
@@ -206,13 +217,15 @@ body.resizing { user-select: none; cursor: col-resize; }
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
-</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div></section><section class="group panel" id="group-upload"><h2>5、upload 文件上传公共路由</h2><a id="post-admin-upload-files"></a><div class="api-block"><h3>接口名称：files</h3><div class="api-line">POST  /admin/upload/files</div><div class="api-line">鉴权：需要 token        入参类型：form-data</div><div class="api-line"><b>入参：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr></table><div class="api-line"><b>出参：</b></div><pre><code>{
+</code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div></section><section class="group panel" id="group-upload"><h2>5、upload 文件上传公共路由</h2><a id="post-admin-upload-files"></a><div class="api-block"><h3>接口名称：files</h3><div class="api-line">POST  /admin/upload/files</div><div class="api-line">鉴权：Header 需要 token 鉴权，参考项目介绍提供的鉴权示例</div><div class="api-line"><b>入参类型 - form-data - 示例：</b></div><table><tr><th>字段名称</th><th>类型</th><th>入参类型</th><th>是否必填</th><th>示例值</th><th>字段含义解释</th></tr></table><div class="api-line"><b>出参：</b></div><pre><code>{
   &#34;code&#34;: 200,  // 业务状态码
   &#34;msg&#34;: &#34;Success&#34;,  // 提示信息
   &#34;data&#34;: &#34;&#34;,  // 业务数据
 }
 </code></pre><div class="src warn">出参来源：统一模板（写操作接口，未真实执行）</div></div></section><div class="pending-box panel" id="panel-pending"><h2>出参含义待补充清单（0）</h2><p>无，全部出参字段含义已补充。</p></div></div></main></div>
 <script>
+// 生成时内嵌的项目介绍快照：仅用于 file:// 直接打开等无法读取 project-intro.md 的场景
+var INTRO_SNAPSHOT = "# 项目介绍\n\n- 1、GinSkeleton 接口文档由  gs-mcp-api 生成，当前文件主要用于介绍的基本信息、以及接口的使用方式，注意事项等.\n- 2、当前文件不会二次覆盖，因此个性化的内容请手动在这里编辑。\n\n## 基本信息\n\n- 项目名称：GinSkeleton\n- 项目版本：1.7.0\n- 最近更新：2026-12-217\n\n## 接口主要分为鉴权类和非鉴权类\n\n### 鉴权类接口都需要在请求头中添加 Authorization 字段，值为 Bearer + 令牌 。\n\u003e 文档中后续涉及到需要鉴权的接口，都按照如下格式提交header参数. \n\n- 1、例如用户列表查询： /admin/users/list 。  \n\nGET，/admin/users/list   。\nHeader 头中 Authorization 字段值格式：Bearer+(空格)+(token), 这个是行业标准。\n\n| 参数字段 | 参数属性 | 类型 | 说明 | 默认值 |\n| --- | --- | --- | --- | --- |\n| Authorization | Headers | string | 必填 | Bearer eyJhbG... |\n| Accept | Headers | string | 其他参数示例 | application/json |\n\n\n";
 // 面板切换：右侧内容区同一时刻只显示一个章节
 function showPanel(id) {
   document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
@@ -286,6 +299,149 @@ function searchMenu() {
   });
   empty.style.display = (kw !== '' && hit === 0) ? 'block' : 'none';
 }
+// ---------- 0. 项目介绍：实时读取同目录 project-intro.md 并渲染到右侧 ----------
+var MD_TICK = String.fromCharCode(96);
+var MD_FENCE = String.fromCharCode(96, 96, 96);
+function escapeIntroHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function inlineIntroMd(s) {
+  s = s.replace(new RegExp(MD_TICK + '([^' + MD_TICK + ']+)' + MD_TICK, 'g'), '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+  return s;
+}
+function splitIntroTableRow(row) {
+  var r = row.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return r.split('|').map(function (c) { return c.trim(); });
+}
+function isIntroTableSep(cells) {
+  if (!cells.length) return false;
+  for (var i = 0; i < cells.length; i++) {
+    if (!/^:?-{2,}:?$/.test(cells[i])) return false;
+  }
+  return true;
+}
+// 简易 markdown 渲染：标题、引用、列表、表格、代码块、分隔线、段落、行内 code/bold/链接
+function renderIntroMarkdown(md) {
+  var lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+  var out = [];
+  var i = 0;
+  var isListLine = function (t) { return /^[-*+]\s+/.test(t) || /^\d+[.、]\s+/.test(t); };
+  var isSpecial = function (t) {
+    return t === '' || t.indexOf(MD_FENCE) === 0 || t.charAt(0) === '|' || t.charAt(0) === '>' ||
+      /^#{1,6}\s+/.test(t) || isListLine(t) || /^([-*_])(\s*\1){2,}$/.test(t);
+  };
+  while (i < lines.length) {
+    var t = lines[i].trim();
+    if (t === '') { i++; continue; }
+    // 代码块
+    if (t.indexOf(MD_FENCE) === 0) {
+      var code = [];
+      i++;
+      while (i < lines.length && lines[i].trim().indexOf(MD_FENCE) !== 0) {
+        code.push(escapeIntroHtml(lines[i]));
+        i++;
+      }
+      if (i < lines.length) i++;
+      out.push('<pre><code>' + code.join('\n') + '</code></pre>');
+      continue;
+    }
+    // 表格
+    if (t.charAt(0) === '|') {
+      var rows = [];
+      while (i < lines.length && lines[i].trim().charAt(0) === '|') {
+        rows.push(lines[i].trim());
+        i++;
+      }
+      var cellsList = rows.map(splitIntroTableRow);
+      var html = '<table>';
+      var start = 0;
+      if (cellsList.length > 1 && isIntroTableSep(cellsList[1])) {
+        html += '<thead><tr>' + cellsList[0].map(function (c) { return '<th>' + inlineIntroMd(escapeIntroHtml(c)) + '</th>'; }).join('') + '</tr></thead>';
+        start = 2;
+      }
+      html += '<tbody>';
+      for (var r = start; r < cellsList.length; r++) {
+        if (isIntroTableSep(cellsList[r])) continue;
+        html += '<tr>' + cellsList[r].map(function (c) { return '<td>' + inlineIntroMd(escapeIntroHtml(c)) + '</td>'; }).join('') + '</tr>';
+      }
+      html += '</tbody></table>';
+      out.push(html);
+      continue;
+    }
+    // 标题
+    var hm = t.match(/^(#{1,6})\s+(.*)$/);
+    if (hm) {
+      var tag = hm[1].length === 1 ? 'h2' : (hm[1].length === 2 ? 'h3' : (hm[1].length === 3 ? 'h4' : 'h5'));
+      out.push('<' + tag + '>' + inlineIntroMd(escapeIntroHtml(hm[2])) + '</' + tag + '>');
+      i++;
+      continue;
+    }
+    // 引用
+    if (t.charAt(0) === '>') {
+      var q = [];
+      while (i < lines.length && lines[i].trim().charAt(0) === '>') {
+        q.push(inlineIntroMd(escapeIntroHtml(lines[i].trim().replace(/^>\s?/, ''))));
+        i++;
+      }
+      out.push('<blockquote>' + q.join('<br>') + '</blockquote>');
+      continue;
+    }
+    // 分隔线
+    if (/^([-*_])(\s*\1){2,}$/.test(t)) { out.push('<hr>'); i++; continue; }
+    // 列表（无序 / 有序）
+    if (isListLine(t)) {
+      var ordered = /^\d+[.、]\s+/.test(t);
+      var itemRe = ordered ? /^\d+[.、]\s+/ : /^[-*+]\s+/;
+      var items = [];
+      while (i < lines.length && itemRe.test(lines[i].trim())) {
+        items.push('<li>' + inlineIntroMd(escapeIntroHtml(lines[i].trim().replace(itemRe, ''))) + '</li>');
+        i++;
+      }
+      out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+      continue;
+    }
+    // 段落：连续普通行合并为一个段落
+    var para = [];
+    while (i < lines.length && !isSpecial(lines[i].trim())) {
+      para.push(inlineIntroMd(escapeIntroHtml(lines[i].trim())));
+      i++;
+    }
+    if (para.length) {
+      out.push('<p>' + para.join('<br>') + '</p>');
+    } else {
+      i++;
+    }
+  }
+  return out.join('\n');
+}
+// 读取 project-intro.md（优先实时读取；file:// 直接打开被浏览器拦截时回退内嵌快照）
+function loadProjectIntro() {
+  var body = document.getElementById('project-intro-body');
+  if (!body) return;
+  var render = function (md) { body.innerHTML = renderIntroMarkdown(md); };
+  var fallback = function () {
+    if (typeof INTRO_SNAPSHOT === 'string' && INTRO_SNAPSHOT.trim() !== '') render(INTRO_SNAPSHOT);
+  };
+  if (typeof fetch !== 'function') { fallback(); return; }
+  fetch('project-intro.md?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(render)
+    .catch(fallback);
+}
+// 点击“0. 项目介绍”：显示面板并重新读取 project-intro.md
+function openIntro(el) {
+  showPanel('panel-intro');
+  setActive(el);
+  loadProjectIntro();
+}
+// 打开页面时默认选中第一个菜单“0. 项目介绍”，并自动载入内容
+window.addEventListener('DOMContentLoaded', function () {
+  setActive(document.querySelector('.intro-link'));
+  showPanel('panel-intro');
+  loadProjectIntro();
+});
 // 左右分隔条拖动：调整侧边栏宽度（200px ~ 屏宽的一半）
 (function () {
   var resizer = document.getElementById('resizer');

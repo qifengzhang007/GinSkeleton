@@ -3,9 +3,9 @@
 <a id="grpc-userservice-getuserinfo"></a>
 ### 接口名称：GetUserInfo
 GRPC  /UserService/GetUserInfo
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 无参数验证器（直接调用控制器，无表单参数定义）
 
@@ -24,9 +24,9 @@ GRPC  /UserService/GetUserInfo
 <a id="grpc-userservice-getitem"></a>
 ### 接口名称：GetItem
 GRPC  /UserService/GetItem
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 无参数验证器（直接调用控制器，无表单参数定义）
 

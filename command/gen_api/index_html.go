@@ -1,6 +1,7 @@
 package gen_api
 
 import (
+	"encoding/json"
 	"fmt"
 	"html"
 	"os"
@@ -52,9 +53,20 @@ body { font-family: "Microsoft YaHei", "PingFang SC", Consolas, sans-serif; font
 .intro-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px 24px; margin-bottom: 24px; }
 .intro-box h2 { font-size: 18px; margin-bottom: 12px; color: #0f172a; }
 .intro-box h3 { font-size: 15px; margin: 14px 0 6px; color: #1e293b; }
+.intro-box h4 { font-size: 14px; margin: 12px 0 4px; color: #1e293b; }
+.intro-box h5 { font-size: 13px; margin: 10px 0 4px; color: #1e293b; }
 .intro-box p { line-height: 1.9; margin: 6px 0; color: #334155; }
-.intro-box ul { padding-left: 22px; line-height: 1.9; color: #334155; }
+.intro-box ul, .intro-box ol { padding-left: 22px; line-height: 1.9; color: #334155; }
+.intro-box li { margin: 2px 0; }
 .intro-box blockquote { border-left: 3px solid #93c5fd; background: #eff6ff; color: #1e40af; padding: 8px 14px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+.intro-box table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+.intro-box th, .intro-box td { border: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; word-break: break-all; }
+.intro-box th { background: #f1f5f9; }
+.intro-box code { background: #f1f5f9; border-radius: 3px; padding: 1px 6px; font-size: 12px; color: #be185d; }
+.intro-box pre { background: #f5f7fa; color: #1f2937; border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 12px; line-height: 1.6; margin: 10px 0; }
+.intro-box pre code { background: transparent; padding: 0; color: inherit; }
+.intro-box hr { border: none; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+.intro-box a { color: #0369a1; }
 .group-apis .m { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 3px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
 .m-get { background: #064e3b; color: #6ee7b7; }
 .m-post { background: #78350f; color: #fcd34d; }
@@ -114,7 +126,7 @@ body.resizing { user-select: none; cursor: col-resize; }
 <button onclick="searchMenu()" title="搜索">&#128269;</button>
 </div>
 <div class="search-empty" id="search-empty">未找到匹配的路由组或接口</div>
-<a class="intro-link active" onclick="showPanel('panel-intro'); setActive(this)">0. 项目介绍</a>` + authNavItem + `
+<a class="intro-link active" onclick="openIntro(this)">0. 项目介绍</a>` + authNavItem + `
 <nav>`)
 	for i, grp := range g.manifest.Groups {
 		num := strconv.Itoa(i + 1)
@@ -139,9 +151,9 @@ body.resizing { user-select: none; cursor: col-resize; }
 	}
 	sb.WriteString(`<div class="doc-meta">MCP 名称：` + html.EscapeString(g.manifest.McpName) + ` ｜ 数据生成时间：` + html.EscapeString(g.manifest.GeneratedAt) + `</div>`)
 
-	// 0.项目介绍（手动维护，自动生成模板；默认显示该面板）
+	// 0.项目介绍（手动维护；默认显示该面板，运行时从 project-intro.md 读取最新内容并渲染，内嵌快照仅作加载失败回退）
 	intro := g.loadProjectIntro()
-	sb.WriteString(`<section class="intro-box panel active" id="panel-intro">` + introToHTML(intro) + `</section>`)
+	sb.WriteString(`<section class="intro-box panel active" id="panel-intro"><div id="project-intro-body">` + introToHTML(intro) + `</div></section>`)
 
 	sb.WriteString(g.authChapterHTML())
 
@@ -173,6 +185,8 @@ body.resizing { user-select: none; cursor: col-resize; }
 
 	sb.WriteString(`</div></main></div>
 <script>
+// 生成时内嵌的项目介绍快照：仅用于 file:// 直接打开等无法读取 project-intro.md 的场景
+var INTRO_SNAPSHOT = ` + jsStringLiteral(intro) + `;
 // 面板切换：右侧内容区同一时刻只显示一个章节
 function showPanel(id) {
   document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
@@ -246,6 +260,149 @@ function searchMenu() {
   });
   empty.style.display = (kw !== '' && hit === 0) ? 'block' : 'none';
 }
+// ---------- 0. 项目介绍：实时读取同目录 project-intro.md 并渲染到右侧 ----------
+var MD_TICK = String.fromCharCode(96);
+var MD_FENCE = String.fromCharCode(96, 96, 96);
+function escapeIntroHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function inlineIntroMd(s) {
+  s = s.replace(new RegExp(MD_TICK + '([^' + MD_TICK + ']+)' + MD_TICK, 'g'), '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+  return s;
+}
+function splitIntroTableRow(row) {
+  var r = row.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return r.split('|').map(function (c) { return c.trim(); });
+}
+function isIntroTableSep(cells) {
+  if (!cells.length) return false;
+  for (var i = 0; i < cells.length; i++) {
+    if (!/^:?-{2,}:?$/.test(cells[i])) return false;
+  }
+  return true;
+}
+// 简易 markdown 渲染：标题、引用、列表、表格、代码块、分隔线、段落、行内 code/bold/链接
+function renderIntroMarkdown(md) {
+  var lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+  var out = [];
+  var i = 0;
+  var isListLine = function (t) { return /^[-*+]\s+/.test(t) || /^\d+[.、]\s+/.test(t); };
+  var isSpecial = function (t) {
+    return t === '' || t.indexOf(MD_FENCE) === 0 || t.charAt(0) === '|' || t.charAt(0) === '>' ||
+      /^#{1,6}\s+/.test(t) || isListLine(t) || /^([-*_])(\s*\1){2,}$/.test(t);
+  };
+  while (i < lines.length) {
+    var t = lines[i].trim();
+    if (t === '') { i++; continue; }
+    // 代码块
+    if (t.indexOf(MD_FENCE) === 0) {
+      var code = [];
+      i++;
+      while (i < lines.length && lines[i].trim().indexOf(MD_FENCE) !== 0) {
+        code.push(escapeIntroHtml(lines[i]));
+        i++;
+      }
+      if (i < lines.length) i++;
+      out.push('<pre><code>' + code.join('\n') + '</code></pre>');
+      continue;
+    }
+    // 表格
+    if (t.charAt(0) === '|') {
+      var rows = [];
+      while (i < lines.length && lines[i].trim().charAt(0) === '|') {
+        rows.push(lines[i].trim());
+        i++;
+      }
+      var cellsList = rows.map(splitIntroTableRow);
+      var html = '<table>';
+      var start = 0;
+      if (cellsList.length > 1 && isIntroTableSep(cellsList[1])) {
+        html += '<thead><tr>' + cellsList[0].map(function (c) { return '<th>' + inlineIntroMd(escapeIntroHtml(c)) + '</th>'; }).join('') + '</tr></thead>';
+        start = 2;
+      }
+      html += '<tbody>';
+      for (var r = start; r < cellsList.length; r++) {
+        if (isIntroTableSep(cellsList[r])) continue;
+        html += '<tr>' + cellsList[r].map(function (c) { return '<td>' + inlineIntroMd(escapeIntroHtml(c)) + '</td>'; }).join('') + '</tr>';
+      }
+      html += '</tbody></table>';
+      out.push(html);
+      continue;
+    }
+    // 标题
+    var hm = t.match(/^(#{1,6})\s+(.*)$/);
+    if (hm) {
+      var tag = hm[1].length === 1 ? 'h2' : (hm[1].length === 2 ? 'h3' : (hm[1].length === 3 ? 'h4' : 'h5'));
+      out.push('<' + tag + '>' + inlineIntroMd(escapeIntroHtml(hm[2])) + '</' + tag + '>');
+      i++;
+      continue;
+    }
+    // 引用
+    if (t.charAt(0) === '>') {
+      var q = [];
+      while (i < lines.length && lines[i].trim().charAt(0) === '>') {
+        q.push(inlineIntroMd(escapeIntroHtml(lines[i].trim().replace(/^>\s?/, ''))));
+        i++;
+      }
+      out.push('<blockquote>' + q.join('<br>') + '</blockquote>');
+      continue;
+    }
+    // 分隔线
+    if (/^([-*_])(\s*\1){2,}$/.test(t)) { out.push('<hr>'); i++; continue; }
+    // 列表（无序 / 有序）
+    if (isListLine(t)) {
+      var ordered = /^\d+[.、]\s+/.test(t);
+      var itemRe = ordered ? /^\d+[.、]\s+/ : /^[-*+]\s+/;
+      var items = [];
+      while (i < lines.length && itemRe.test(lines[i].trim())) {
+        items.push('<li>' + inlineIntroMd(escapeIntroHtml(lines[i].trim().replace(itemRe, ''))) + '</li>');
+        i++;
+      }
+      out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+      continue;
+    }
+    // 段落：连续普通行合并为一个段落
+    var para = [];
+    while (i < lines.length && !isSpecial(lines[i].trim())) {
+      para.push(inlineIntroMd(escapeIntroHtml(lines[i].trim())));
+      i++;
+    }
+    if (para.length) {
+      out.push('<p>' + para.join('<br>') + '</p>');
+    } else {
+      i++;
+    }
+  }
+  return out.join('\n');
+}
+// 读取 project-intro.md（优先实时读取；file:// 直接打开被浏览器拦截时回退内嵌快照）
+function loadProjectIntro() {
+  var body = document.getElementById('project-intro-body');
+  if (!body) return;
+  var render = function (md) { body.innerHTML = renderIntroMarkdown(md); };
+  var fallback = function () {
+    if (typeof INTRO_SNAPSHOT === 'string' && INTRO_SNAPSHOT.trim() !== '') render(INTRO_SNAPSHOT);
+  };
+  if (typeof fetch !== 'function') { fallback(); return; }
+  fetch('project-intro.md?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(render)
+    .catch(fallback);
+}
+// 点击“0. 项目介绍”：显示面板并重新读取 project-intro.md
+function openIntro(el) {
+  showPanel('panel-intro');
+  setActive(el);
+  loadProjectIntro();
+}
+// 打开页面时默认选中第一个菜单“0. 项目介绍”，并自动载入内容
+window.addEventListener('DOMContentLoaded', function () {
+  setActive(document.querySelector('.intro-link'));
+  showPanel('panel-intro');
+  loadProjectIntro();
+});
 // 左右分隔条拖动：调整侧边栏宽度（200px ~ 屏宽的一半）
 (function () {
   var resizer = document.getElementById('resizer');
@@ -378,6 +535,17 @@ func introToHTML(md string) string {
 	}
 	closeList()
 	return sb.String()
+}
+
+// jsStringLiteral 将字符串转为可安全内嵌到 <script> 中的 JS 字符串字面量
+func jsStringLiteral(s string) string {
+	b, err := json.Marshal(s)
+	if err != nil {
+		return `""`
+	}
+	out := strings.ReplaceAll(string(b), "</", `<\/`)
+	out = strings.ReplaceAll(out, "<!--", `<\!--`)
+	return out
 }
 
 // authChapterHTML 第一章：接口授权说明（grpc 入口无登录鉴权，显示入口说明）
@@ -518,7 +686,7 @@ func mdGroupToHTML(md string, grp ManifestGroup, num string) string {
 			sb.WriteString(`<div class="` + cls + `">` + html.EscapeString(trimmed) + `</div></div>`) // 结束 api-block
 		case strings.HasPrefix(trimmed, "出参格式示例："):
 			sb.WriteString(`<div class="src">` + html.EscapeString(trimmed) + `</div></div>`) // 结束 api-block
-		case trimmed == "入参：" || trimmed == "出参：" || trimmed == "入参示例：" || trimmed == "（未获取出参）":
+		case strings.HasPrefix(trimmed, "入参类型 -") || trimmed == "入参：" || trimmed == "出参：" || trimmed == "入参示例：" || trimmed == "（未获取出参）":
 			sb.WriteString(`<div class="api-line"><b>` + html.EscapeString(trimmed) + `</b></div>`)
 		default:
 			sb.WriteString(`<div class="api-line">` + html.EscapeString(trimmed) + `</div>`)

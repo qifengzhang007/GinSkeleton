@@ -8,7 +8,9 @@
 ### [GinSkeleton 新版在线文档](https://www.yuque.com/xiaofensinixidaouxiang/bkfhct/mar1g7)
 - 1.我们花费了极大的精力编写了非常完整、高质量的文档,初学者优先从如何使用学起, 成熟的开发者可以与我们一起研究 gin 内核源码,成为 gin 框架的高级开发.
 - 2.学习 GinSkeleton 您只需要关注主线即可,我们没有创造太多新的语法,只要您会使用 gin 就可以迅速上手 Ginskeleton .
-- 3.<font color=#FF4500>QQ群：129885228 </font>
+- 3、本项目目前适配了 Trae ,在使用功能该编辑器前，事先安装dbx数据库客户端，配置好mcpserver:dbx。
+- 4、同时在 Trae 中根据 [docs-api-mcp](./docs-api-mcp/trae-set-mcp-guide.md) 目录下指导，配置 gs-mcp-api。
+- 5、完成以上配置后，使用 Trae 开发,全程可以使用自然语言无障碍开发。
 
 [旧文档入口](./ReadMEBak.md)
 
@@ -23,8 +25,9 @@
 
 
 
-#### V 1.6.0 2026-04-22（最新版本）
+#### V 1.7.0 2026-12-217（最新版本）
 **更新**
-- 1.更新依赖包至最新版本.  
-- 2.修复由于go语言升级导致部分单元测试执行报错的bug.  
-- 3.增加了grpc服务端示例代码以及相关单元测试.  
+- 1.更新依赖包至最新版本。   
+- 2.redis底层库替换，新版本支持单库、哨兵模式、集群模式。  
+- 3、项目入口扩展至三个：api、web、grcp。  
+- 4、增加接口生成+mcpserver: gs-mcp-api, 可以生成整个项目的接口文档，为 Trae 提供各种查询功能，人只需要和 Trae 交互即可。

@@ -5,7 +5,7 @@
 项目简介：GinSkeleton 基于gin路由包封装的后端Api接口骨架
 
 MCP 名称：gs-mcp-api  
-数据生成时间：2026-12-17 13:31:28
+数据生成时间：2026-12-17 14:51:10
 
 ## 0、项目介绍
 
@@ -13,32 +13,31 @@ MCP 名称：gs-mcp-api
 
 # 项目介绍
 
-> 本章为手动维护内容：请直接编辑 docs-api/web/project-intro.md，重新生成接口文档时不会被覆盖。
+- 1、GinSkeleton 接口文档由  gs-mcp-api 生成，当前文件主要用于介绍的基本信息、以及接口的使用方式，注意事项等.
+- 2、当前文件不会二次覆盖，因此个性化的内容请手动在这里编辑。
 
 ## 基本信息
 
-- 项目名称：
-- 项目版本：
-- 维护人员：
-- 最近更新：
+- 项目名称：GinSkeleton
+- 项目版本：1.7.0
+- 最近更新：2026-12-217
 
-## 项目简介
+## 接口主要分为鉴权类和非鉴权类
 
-（请在此简要描述项目的业务背景、服务对象与核心功能）
+### 鉴权类接口都需要在请求头中添加 Authorization 字段，值为 Bearer + 令牌 。
+> 文档中后续涉及到需要鉴权的接口，都按照如下格式提交header参数. 
 
-## 技术栈
+- 1、例如用户列表查询： /admin/users/list 。  
 
-- 后端：Go + Gin + GORM
-- 数据库：MySQL
-- 中间件：Redis、RabbitMQ
+GET，/admin/users/list   。
+Header 头中 Authorization 字段值格式：Bearer+(空格)+(token), 这个是行业标准。
 
-## 快速开始
+| 参数字段 | 参数属性 | 类型 | 说明 | 默认值 |
+| --- | --- | --- | --- | --- |
+| Authorization | Headers | string | 必填 | Bearer eyJhbG... |
+| Accept | Headers | string | 其他参数示例 | application/json |
 
-（请描述如何启动服务、登录账号获取方式、访问地址等）
 
-## 注意事项
-
-（其他需要阅读者了解的信息，如：授权流程、部署要求等）
 
 
 ## 一、接口授权说明

@@ -3,9 +3,9 @@
 <a id="grpc-studentservice-getstudentinfo"></a>
 ### 接口名称：GetStudentInfo
 GRPC  /StudentService/GetStudentInfo
-鉴权：无需 token        入参类型：form-data
+鉴权：无需 token
 
-入参：
+入参类型 - form-data - 示例：
 
 无参数验证器（直接调用控制器，无表单参数定义）
 

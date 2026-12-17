@@ -18,7 +18,8 @@ var Cmd = &cobra.Command{
 	3.执行 go run cmd/cli/main.go gen-api web users            // 为 web 入口生成该路由组
 	4.执行 go run cmd/cli/main.go gen-api web users,upload    // 生成多个路由组（逗号拼接）
 	5.执行 go run cmd/cli/main.go gen-api web all             // 为 web 入口生成全部路由组
-	6.执行 go run cmd/cli/main.go gen-api api all / gen-api grpc all   // 为 api、grpc 入口生成`,
+	6.执行 go run cmd/cli/main.go gen-api api all / gen-api grpc all   // 为 api、grpc 入口生成
+	7.执行 go run cmd/cli/main.go gen-api web index           // 仅刷新 index.html（编辑 project-intro.md 后快速更新内嵌快照，不重新采样接口）`,
 	Run: func(cmd *cobra.Command, args []string) {
 		if len(args) == 0 || strings.TrimSpace(args[0]) == "" {
 			fmt.Println("[gen-api] 终止：请指定入口类型与路由组名称。")
@@ -34,7 +35,7 @@ var Cmd = &cobra.Command{
 		}
 		if len(args) < 2 || strings.TrimSpace(args[1]) == "" {
 			fmt.Println("[gen-api] 终止：请指定要生成的路由组名称。")
-			fmt.Println("用法：gen-api " + entry + " <路由组1[,路由组2,...] | all>")
+			fmt.Println("用法：gen-api " + entry + " <路由组1[,路由组2,...] | all | index>")
 			os.Exit(1)
 		}
 		if err := run(entry, strings.TrimSpace(args[1])); err != nil {
@@ -53,10 +54,13 @@ func run(entry, groupsArg string) error {
 		return fmt.Errorf("路由静态提取失败: %w", err)
 	}
 
-	// 2.解析目标路由组
+	// 2.解析目标路由组（index 为特殊参数：仅刷新 index.html 内嵌内容）
 	allGroups := groupOrder
 	var targets []string
 	groupsArg = strings.TrimSpace(groupsArg)
+	if strings.EqualFold(groupsArg, "index") {
+		return NewGenerator(cfg, entry, routes, groupOrder).GenerateIndex()
+	}
 	if groupsArg == "all" || groupsArg == "ALL" || groupsArg == "All" {
 		targets = allGroups
 	} else {
@@ -78,7 +82,7 @@ func run(entry, groupsArg string) error {
 		}
 		if len(targets) == 0 {
 			fmt.Println("[gen-api] 终止：未指定有效的路由组名称。")
-			fmt.Println("用法：gen-api " + entry + " <路由组1[,路由组2,...] | all>")
+			fmt.Println("用法：gen-api " + entry + " <路由组1[,路由组2,...] | all | index>")
 			os.Exit(1)
 		}
 	}
