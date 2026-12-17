@@ -8,9 +8,10 @@
 ### [GinSkeleton 新版在线文档](https://www.yuque.com/xiaofensinixidaouxiang/bkfhct/mar1g7)
 - 1.我们花费了极大的精力编写了非常完整、高质量的文档,初学者优先从如何使用学起, 成熟的开发者可以与我们一起研究 gin 内核源码,成为 gin 框架的高级开发.
 - 2.学习 GinSkeleton 您只需要关注主线即可,我们没有创造太多新的语法,只要您会使用 gin 就可以迅速上手 Ginskeleton .
-- 3、本项目目前适配了 Trae ,在使用功能该编辑器前，事先安装dbx数据库客户端，配置好mcpserver:dbx。
-- 4、同时在 Trae 中根据 [docs-api-mcp](./docs-api-mcp/trae-set-mcp-guide.md) 目录下指导，配置 gs-mcp-api。
-- 5、完成以上配置后，使用 Trae 开发,全程可以使用自然语言无障碍开发。
+- 3、配置文件目录：./config/ 可以对项目细节进行配置,此外还需要执行数据库创建脚本：./database/xxx.sql 。
+- 4、本项目目前适配了 Trae ,在使用功能该编辑器前，事先安装dbx数据库客户端，配置好mcpserver:dbx。
+- 5、同时在 Trae 中根据 [docs-api-mcp](./docs-api-mcp/trae-set-mcp-guide.md) 目录下指导，配置 gs-mcp-api。
+- 6、完成以上配置后，使用 Trae 开发,全程可以使用自然语言无障碍开发。
 
 [旧文档入口](./ReadMEBak.md)
 

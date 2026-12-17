@@ -2,15 +2,15 @@ Gormv2: # 只针对 gorm  操作数据库有效
   UseDbType: "mysql"  # 备选项 mysql 、sqlserver、 postgresql
   SqlDebug: false   # 请根据个人习惯设置，true 表示执行的sql全部会输出在终端(一般来说开发环境可能会方便调试) ，  false 表示默认不会在终端输出sql(生产环境建议设置为 false),
   Mysql:
-    IsInitGlobalGormMysql: 1    # 随项目启动为gorm db初始化一个全局 variable.GormDbMysql（完全等于*gorm.Db）,正确配置数据库，该值必须设置为: 1
+    IsInitGlobalGormMysql: 0    # 随项目启动为gorm db初始化一个全局 variable.GormDbMysql（完全等于*gorm.Db）,正确配置数据库，该值必须设置为: 1
     SlowThreshold: 30            # 慢 SQL 阈值(sql执行时间超过此时间单位（秒），就会触发系统日志记录)
     Write:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 3306
       Prefix: "tb_"   #  目前没有用到该配置项
       User: "root"
-      Pass: "Secret2017~"
+      Pass: "YourPassWord"
       Charset: "utf8"
       SetMaxIdleConns: 10
       SetMaxOpenConns: 128
@@ -20,7 +20,7 @@ Gormv2: # 只针对 gorm  操作数据库有效
     IsOpenReadDb: 0                     # 是否开启读写分离配置（1=开启、0=关闭），IsOpenReadDb=1,Read 部分参数有效，否则Read部分参数直接忽略
     Read:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 3308                        #注意，非3306，请自行调整
       Prefix: "tb_"
       User: "root"
@@ -37,7 +37,7 @@ Gormv2: # 只针对 gorm  操作数据库有效
     SlowThreshold: 30
     Write:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 1433
       Prefix: "tb_"
       User: "Sa"
@@ -50,7 +50,7 @@ Gormv2: # 只针对 gorm  操作数据库有效
     IsOpenReadDb: 0            # 是否开启读写分离配置（1=开启、0=关闭），IsOpenReadDb=1,Read  部分参数有效，否则Read部分参数直接忽略
     Read:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 1433
       Prefix: "tb_"
       User: "Sa"
@@ -64,7 +64,7 @@ Gormv2: # 只针对 gorm  操作数据库有效
     SlowThreshold: 30
     Write:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 5432
       Prefix: "tb_"
       User: "postgres"
@@ -77,7 +77,7 @@ Gormv2: # 只针对 gorm  操作数据库有效
     IsOpenReadDb: 0            # 是否开启读写分离配置（1=开启、0=关闭），IsOpenReadDb=1,Read  部分参数有效，否则Read部分参数直接忽略
     Read:
       Host: "127.0.0.1"
-      DataBase: "db_goskeleton"
+      DataBase: "db_ginskeleton"
       Port: 5432
       Prefix: "tb_"
       User: "postgres"
