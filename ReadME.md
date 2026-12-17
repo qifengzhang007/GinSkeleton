@@ -22,7 +22,9 @@
 
 
 ### [点击进入 GinSkeleton-Admin2 系统](https://www.yuque.com/xiaofensinixidaouxiang/qmanaq/qmucb4)
-- admin 系统集成界面, 定位快速开发业务方向, 可以在不需要修改一行代码的情况下，快速进入业务开发模式.
+- admin 系统集成界面, 定位快速开发业务方向, 可以在不需要修改一行代码的情况下，快速进入业务开发模式.  
+![Admin2全栈开发/垂直开发全新模式](./docs-api/images/gs-mcp-api.jpg)
+
 
 
 
