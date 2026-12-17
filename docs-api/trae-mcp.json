@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gs-mcp-api": {
+      "args": [
+        "--docs-dir",
+        "F:\\OpenSource\\GinSkeleton\\docs-api",
+        "--go",
+        "D:\\Go\\bin\\go.exe"
+      ],
+      "command": "F:\\OpenSource\\GinSkeleton\\docs-api-mcp\\docs-api-mcp.exe"
+    }
+  }
+}

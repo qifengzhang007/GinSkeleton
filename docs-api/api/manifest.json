@@ -1,0 +1,51 @@
+{
+  "project_key": "GinSkeleton",
+  "description": "GinSkeleton 基于gin路由包封装的后端Api接口骨架",
+  "mcp_name": "gs-mcp-api",
+  "generated_at": "2026-12-17 13:32:45",
+  "groups": [
+    {
+      "name": "root",
+      "comment": "",
+      "file": "root.md",
+      "api_count": 2,
+      "generated_at": "2026-12-17 13:32:45",
+      "sampled": 0,
+      "not_sampled": 2,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "GET",
+          "method": "GET",
+          "path": "/",
+          "anchor": "get-"
+        },
+        {
+          "title": "处理静态资源（不建议gin框架处理静态资源，参见 Public/readme.md 说明 ）",
+          "method": "GET",
+          "path": "/public/*filepath",
+          "anchor": "get-public-*filepath"
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "comment": "模拟一个首页路由",
+      "file": "home.md",
+      "api_count": 1,
+      "generated_at": "2026-12-17 13:32:45",
+      "sampled": 1,
+      "not_sampled": 0,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "第二个参数说明：",
+          "method": "GET",
+          "path": "/api/v1/home/news",
+          "anchor": "get-api-v1-home-news"
+        }
+      ]
+    }
+  ],
+  "pending_fields": null
+}

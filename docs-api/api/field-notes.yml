@@ -1,0 +1,7 @@
+# api 入口出参字段含义补充（键为接口完整路径，嵌套字段用 父字段.子字段 表示）
+/api/v1/home/news:
+  data.newsType: 新闻类型（对应入参 newsType）
+  data.title: 新闻标题
+  data.content: 新闻内容
+  data.userIp: 客户端IP
+  data.referer: 请求来源页面地址（请求头 Referer）

@@ -1,0 +1,153 @@
+{
+  "project_key": "GinSkeleton",
+  "description": "GinSkeleton 基于gin路由包封装的后端Api接口骨架",
+  "mcp_name": "gs-mcp-api",
+  "generated_at": "2026-12-17 13:31:28",
+  "groups": [
+    {
+      "name": "root",
+      "comment": "",
+      "file": "root.md",
+      "api_count": 2,
+      "generated_at": "2026-12-17 13:31:28",
+      "sampled": 0,
+      "not_sampled": 2,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "GET",
+          "method": "GET",
+          "path": "/",
+          "anchor": "get-"
+        },
+        {
+          "title": "处理静态资源（不建议gin框架处理静态资源，参见 public/readme.md 说明 ）",
+          "method": "GET",
+          "path": "/public/*filepath",
+          "anchor": "get-public-*filepath"
+        }
+      ]
+    },
+    {
+      "name": "captcha",
+      "comment": "创建一个验证码路由",
+      "file": "captcha.md",
+      "api_count": 3,
+      "generated_at": "2026-12-17 13:31:28",
+      "sampled": 0,
+      "not_sampled": 3,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "验证码业务，该业务无需专门校验参数，所以可以直接调用控制器",
+          "method": "GET",
+          "path": "/captcha/",
+          "anchor": "get-captcha"
+        },
+        {
+          "title": ":captcha_id",
+          "method": "GET",
+          "path": "/captcha/:captcha_id",
+          "anchor": "get-captcha--captcha_id"
+        },
+        {
+          "title": ":captcha_value",
+          "method": "GET",
+          "path": "/captcha/:captcha_id/:captcha_value",
+          "anchor": "get-captcha--captcha_id--captcha_value"
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "comment": "创建一个后端接口路由组",
+      "file": "admin.md",
+      "api_count": 1,
+      "generated_at": "2026-12-17 13:31:28",
+      "sampled": 0,
+      "not_sampled": 1,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "创建一个websocket,如果ws需要账号密码登录才能使用，就写在需要鉴权的分组，这里暂定是开放式…",
+          "method": "GET",
+          "path": "/admin/ws",
+          "anchor": "get-admin-ws"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "comment": "用户组路由",
+      "file": "users.md",
+      "api_count": 7,
+      "generated_at": "2026-12-17 13:31:28",
+      "sampled": 1,
+      "not_sampled": 6,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "关于路由的第二个参数用法说明",
+          "method": "POST",
+          "path": "/admin/users/register",
+          "anchor": "post-admin-users-register"
+        },
+        {
+          "title": "不需要验证码即可登陆",
+          "method": "POST",
+          "path": "/admin/users/login",
+          "anchor": "post-admin-users-login"
+        },
+        {
+          "title": "刷新token，当过期的token在允许失效的延长时间范围内，用旧token换取新token",
+          "method": "POST",
+          "path": "/admin/users/refreshtoken",
+          "anchor": "post-admin-users-refreshtoken"
+        },
+        {
+          "title": "查询 ，这里的验证器直接从容器获取，是因为程序启动时，将验证器注册在了容器，具体代码位置：App/H…",
+          "method": "GET",
+          "path": "/admin/users/list",
+          "anchor": "get-admin-users-list"
+        },
+        {
+          "title": "新增",
+          "method": "POST",
+          "path": "/admin/users/create",
+          "anchor": "post-admin-users-create"
+        },
+        {
+          "title": "更新",
+          "method": "POST",
+          "path": "/admin/users/edit",
+          "anchor": "post-admin-users-edit"
+        },
+        {
+          "title": "删除",
+          "method": "POST",
+          "path": "/admin/users/delete",
+          "anchor": "post-admin-users-delete"
+        }
+      ]
+    },
+    {
+      "name": "upload",
+      "comment": "文件上传公共路由",
+      "file": "upload.md",
+      "api_count": 1,
+      "generated_at": "2026-12-17 13:31:28",
+      "sampled": 0,
+      "not_sampled": 1,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "files",
+          "method": "POST",
+          "path": "/admin/upload/files",
+          "anchor": "post-admin-upload-files"
+        }
+      ]
+    }
+  ],
+  "pending_fields": null
+}

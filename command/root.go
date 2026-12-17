@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"ginskeleton/command/demo"
 	"ginskeleton/command/demo_simple"
+	"ginskeleton/command/gen_api"
 	"github.com/spf13/cobra"
 	"os"
 )
@@ -37,5 +38,6 @@ func init() {
 	// 如果和 root.go 同目录，则不需要像下一行一样添加
 	RootCmd.AddCommand(demo.Demo1)
 	RootCmd.AddCommand(demo_simple.DemoSimple)
+	RootCmd.AddCommand(gen_api.Cmd)
 
 }

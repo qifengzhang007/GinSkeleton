@@ -1,0 +1,58 @@
+# gen-api 接口文档生成配置
+Project:
+  Key: "GinSkeleton"       # 项目唯一标识，留空则取后端项目根目录名
+  Description: "GinSkeleton 基于gin路由包封装的后端Api接口骨架"   # 项目简要描述，可留空
+Mcp:
+  Name: "gs"      # 对外 MCP 名称 = 该值 + "-mcp-api"，留空则取 Project.Key
+Sample:
+  IsOpen: 1                         # 是否对 GET 接口真实采样
+  UserName: "admin"
+  Password: "ginskeleton"
+  Token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo1LCJ1c2VyX25hbWUiOiJhZG1pbiIsInBob25lIjoiIiwiZXhwIjoxNzk3NTE0MjYyLCJuYmYiOjE3OTc0ODU0NTJ9.zip7JSdu1vbnNrbJFqhMoP9Wvx8iVvapnZU_Hriwzx0"  # 采样 token（命令自动签发与维护，无需人工填写）
+  TokenCreatedAt: "2026-12-17 13:31:02"  # token 最近生成时间点（命令自动维护）
+# 采样入参覆盖：key 为接口完整路径，value 为 query 参数键值（用于必填参数默认示例值匹配不到真实数据时）
+Params:
+  /admin/users/list:
+    user_name: "admin"
+# 固定出参格式示例：命中的接口跳过真实采样，文档出参直接展示示例格式（不标注“未采样”）
+# 适用于出参每次动态变化或非普通 HTTP JSON 响应的接口（如验证码、WebSocket）
+OutputExamples:
+  /captcha/:
+    Note: "验证码每次请求动态生成（id、图片地址均会变化），以上仅为出参格式示例"
+    Json: |
+      {
+        "code": 200,
+        "msg": "验证码信息",
+        "data": {
+          "id": "3ykAx2Bnw5CzsPWfY6kH",
+          "img_url": "/captcha/3ykAx2Bnw5CzsPWfY6kH.png",
+          "refresh": "/captcha/3ykAx2Bnw5CzsPWfY6kH.png?reload=1",
+          "verify": "/captcha/3ykAx2Bnw5CzsPWfY6kH/这里替换为正确的验证码进行验证"
+        }
+      }
+  /captcha/:captcha_id:
+    Text: "请求成功时直接返回 PNG 图片二进制流（响应头 Content-Type: image/png），无 JSON 响应体；参数无效时返回统一 JSON 错误，格式示例如下："
+    Note: "验证码图片每次请求动态生成，以上仅为出参格式示例"
+    Json: |
+      {
+        "code": -400350,
+        "msg": "获取验证码：提交的验证码参数无效,请检查验证码ID以及文件名后缀是否完整",
+        "data": ""
+      }
+  /captcha/:captcha_id/:captcha_value:
+    Note: "校验成功与失败均返回统一 JSON 结构（校验失败示例：code=-400355、msg=验证码校验失败），以上仅为出参格式示例"
+    Json: |
+      {
+        "code": 200,
+        "msg": "验证码校验通过",
+        "data": ""
+      }
+  /admin/ws:
+    Text: "WebSocket 握手连接成功后，服务端仅返回一次如下消息；后续消息（心跳 ping、业务推送等）由程序动态传输，无固定格式："
+    Note: "以上仅为连接成功时的出参格式示例"
+    Json: |
+      {
+        "code": 200,
+        "msg": "ws连接成功",
+        "data": ""
+      }

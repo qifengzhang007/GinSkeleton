@@ -1,0 +1,51 @@
+{
+  "project_key": "GinSkeleton",
+  "description": "GinSkeleton 基于gin路由包封装的后端Api接口骨架",
+  "mcp_name": "gs-mcp-api",
+  "generated_at": "2026-12-17 13:32:50",
+  "groups": [
+    {
+      "name": "StudentService",
+      "comment": "PB 文件调用注册函数，将grpc与业务service进行绑定、注册 1.注册 StudentSer…",
+      "file": "StudentService.md",
+      "api_count": 1,
+      "generated_at": "2026-12-17 13:32:50",
+      "sampled": 0,
+      "not_sampled": 1,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "GetStudentInfo",
+          "method": "GRPC",
+          "path": "/StudentService/GetStudentInfo",
+          "anchor": "grpc-studentservice-getstudentinfo"
+        }
+      ]
+    },
+    {
+      "name": "UserService",
+      "comment": "2.注册 UserService示例服务  -  这是一种比较复杂的底层消息处理方式，一般用于开基础…",
+      "file": "UserService.md",
+      "api_count": 2,
+      "generated_at": "2026-12-17 13:32:50",
+      "sampled": 0,
+      "not_sampled": 2,
+      "pending_count": 0,
+      "apis": [
+        {
+          "title": "GetUserInfo",
+          "method": "GRPC",
+          "path": "/UserService/GetUserInfo",
+          "anchor": "grpc-userservice-getuserinfo"
+        },
+        {
+          "title": "GetItem",
+          "method": "GRPC",
+          "path": "/UserService/GetItem",
+          "anchor": "grpc-userservice-getitem"
+        }
+      ]
+    }
+  ],
+  "pending_fields": null
+}

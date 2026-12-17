@@ -1,0 +1,10 @@
+# web 入口出参字段含义补充（键为接口完整路径，嵌套字段用 父字段.子字段 表示）
+/captcha/:
+  data.id: 验证码ID（每次请求动态生成）
+  data.img_url: 验证码图片地址
+  data.refresh: 刷新验证码图片的地址（携带 reload=1 会重新生成图片）
+  data.verify: 校验验证码的接口地址（需将末尾中文提示替换为正确的验证码值）
+/admin/users/list:
+  data.counts: 查询结果总条数
+  data.list: 用户列表
+  data.list.last_login_ip: 最近一次登录IP

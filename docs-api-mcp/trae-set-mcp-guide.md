@@ -14,11 +14,11 @@ go build -o docs-api-mcp.exe  -ldflags "-w -s"  -trimpath  ./main.go
 ```edit
 
 --command // 表示mcp可执行文件路径
-E:/project2025/GinSkeleton/docs-api-mcp/docs-api-mcp.exe  // 该路径是我电脑的mcp可执行文件路径
+F:/OpenSource/GinSkeleton/docs-api-mcp/docs-api-mcp.exe  // 该路径是我电脑的mcp可执行文件路径
 
 @args1
 --docs-dir // 表示后端文档目录路径
-E:/project2025/GinSkeleton/docs-api  // 该路径是我电脑的项目文档目录路径
+F:/OpenSource/GinSkeleton/docs-api  // 该路径是我电脑的项目文档目录路径
 
 @args2
 --go // 表示go语言可执行文件路径
@@ -32,10 +32,10 @@ D:/Go/bin/go.exe  // 该路径是我电脑的go语言可执行文件路径
 
 {
   "mcpServers": {
-    "gs2-admin-mcp-api": {
-       "command": "E:/project2025/GinSkeleton/docs-api-mcp/docs-api-mcp.exe",
+    "gs-mcp-api": {
+       "command": "F:/OpenSource/GinSkeleton/docs-api-mcp/docs-api-mcp.exe",
       "args": [
-        "--docs-dir",  "E:/project2025/GinSkeleton/docs-api",
+        "--docs-dir",  "F:/OpenSource/GinSkeleton/docs-api",
         "--go", "D:/Go/bin/go.exe"
       ]
     }
@@ -49,7 +49,7 @@ D:/Go/bin/go.exe  // 该路径是我电脑的go语言可执行文件路径
 ```json
 {
   "mcpServers": {
-    "gs2-admin-mcp-api": {
+    "gs-mcp-api": {
       "command": "D:/tools/docs-api-mcp/docs-api-mcp.exe",
       "args": ["--docs-dir", "F:/OpenSource/gin-skeleton-admin2-backend/docs-api", "--go", "D:/Go/bin/go.exe"]
     },
@@ -74,18 +74,18 @@ D:/Go/bin/go.exe  // 该路径是我电脑的go语言可执行文件路径
 直接使用自然语言与trae交互，由 trae 自动调用 mcp 接口。
 
 1、生成整个项目后端接口文档，你可以说：
- 请通过 mcp -> gs2-admin-mcp-api 生成整个项目后端接口文档,项目入口：web 。
+ 请通过 mcp -> gs-mcp-api 生成整个项目后端接口文档,项目入口：web 。
 
-2、生成/更新项目后端特定路由组的接口文档，以请假业务接口文档为例，你可以说：
- 请通过 mcp -> gs2-admin-mcp-api 生成项目后端请假业务接口文档,项目入口：web,路由组：leave_request 。
+2、生成/更新项目后端特定路由组的接口文档，以用户管理业务接口文档为例，你可以说：
+ 请通过 mcp -> gs-mcp-api 生成项目后端用户管理业务接口文档,项目入口：web,路由组：users 。
 
 3、查询项目所有的路由组，你可以说：
- 请通过 mcp -> gs2-admin-mcp-api 查询项目所有的路由组,项目入口：web 。
+ 请通过 mcp -> gs-mcp-api 查询项目所有的路由组,项目入口：web 。
 
-4、生成路由组相关的前端接口定义模板文件,你可以说：
- 请通过 mcp -> gs2-admin-mcp-api 生成前端 axios 接口代码,项目入口：web,路由组：leave_request 。
+4、查询路由组相关的前端接口定义模板文件,前端封装的 axios 可以直接使用，你可以说：
+ 请通过 mcp -> gs-mcp-api 查询路由组相关的前端接口定义代码,项目入口：web,路由组：users 。
 
 5、查询特定接口的入参和出参数据结构,你可以说：
- 请通过 mcp -> gs2-admin-mcp-api 查询接口的入参、出参,项目入口：web,接口地址：/leave_request/list 。
+ 请通过 mcp -> gs-mcp-api 查询接口的入参、出参,项目入口：web,接口地址：/users/list 。
 
 ```
